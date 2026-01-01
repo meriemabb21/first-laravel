@@ -1,20 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\FormationController;
+use App\Http\Controllers\SessioneController;
+use App\Http\Controllers\EtudiantController;
+use App\Http\Controllers\SpecialiteController;
 
-Route::get('/', function() 
-{ 
-return 'accueil'; 
-}); 
-Route::get('login', function() 
-{ 
-return 'login'; 
-}); 
-Route::get('page/1', function() 
-{ 
-return 'page1'; 
-});
-
-Route::get('test/{param}', function ($param) { 
-return view('Apprenant.inscription' , ['name' => $param]) ; 
-}); 
+Route::resource('sessions', SessioneController::class);
+Route::resource('formations', FormationController::class);
+Route::resource('etudiants', EtudiantController::class);
+Route::resource('specialites', SpecialiteController::class);
